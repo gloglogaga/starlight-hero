@@ -29,7 +29,7 @@
 
 ## 本地运行
 
-直接双击 `index.html` 在浏览器中打开即可（图片资源在 `assets/` 目录）。
+直接双击 `index.html` 在浏览器中打开即可（图片与 HTML 同目录）。
 
 ## 技术
 
@@ -41,9 +41,13 @@
 
 ```
 .
-├── index.html      # 游戏入口
+├── index.html           # 游戏入口
 ├── README.md
-└── assets/         # 图片素材
+├── hero.png             # 主角像素精灵
+├── enemy.png            # 敌人像素精灵
+├── portrait_hero.jpg    # 主角二次元立绘
+├── portrait_luna.jpg    # 向导二次元立绘
+└── bg_forest.jpg        # 三关场景背景（含 bg_ruins / bg_castle）
 ```
 
 ## 致谢
