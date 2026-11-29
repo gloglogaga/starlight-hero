@@ -792,16 +792,17 @@ function loop(t){
 let loading = true;
 let loadedCount = 0;
 const totalImgs = Object.keys(IMG).length;
+function onImgLoad(){ loadedCount++; if (loadedCount >= totalImgs) loading = false; }
 for (const k in IMG){
   const im = IMG[k];
-  if (im.complete && im.naturalWidth > 0){ loadedCount++; }
+  if (im.complete){ loadedCount++; }
   else {
     im.addEventListener('load', onImgLoad, { once:true });
     im.addEventListener('error', onImgLoad, { once:true });
   }
 }
-function onImgLoad(){ loadedCount++; if (loadedCount >= totalImgs) loading = false; }
 if (loadedCount >= totalImgs) loading = false;
+setTimeout(function(){ loading = false; }, 4000);
 
 /* ================= 尺寸适配 ================= */
 function resize(){
