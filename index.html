@@ -507,6 +507,7 @@ function drawSpike(s){
   }
 }
 function drawPortal(){
+  if (!exit) return;
   const cx = exit.x + exit.w/2, cy = exit.y + exit.h/2;
   const pulse = 1 + Math.sin(now * 4) * 0.08;
   const g = ctx.createRadialGradient(cx, cy, 4, cx, cy, 50);
@@ -771,7 +772,11 @@ function render(){
   }
   if (state === 'title') drawTitle();
   else if (state === 'victory') drawVictory();
-  else { drawScene(); if (state === 'dialogue') drawDialogue(); }
+  else {
+    if (exit) drawScene();
+    else drawCover(IMG[LEVELS[levelIndex].bg]);
+    if (state === 'dialogue') drawDialogue();
+  }
   ctx.restore();
 
   drawMute();
